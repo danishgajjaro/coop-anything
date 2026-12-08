@@ -212,3 +212,16 @@ personal info. Credit the mods you build on and give fixes back to them. Co-op o
 nothing that cheats in other people's multiplayer games or touches anti-cheat.
 
 License: MIT.
+
+
+## Prerequisites
+
+Before installing coop-anything, make sure you have the following:
+
+| Tool | Version | Notes |
+|------|---------|-------|
+| Java | 21+ | LTS recommended |
+| Maven | 3.9+ | Or Gradle 8.x |
+| Git | 2.40+ | For cloning submodules |
+
+Check versions: `java -version`, `mvn -v`, `git --version`
