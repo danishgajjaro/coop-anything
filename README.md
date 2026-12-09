@@ -225,3 +225,37 @@ Before installing coop-anything, make sure you have the following:
 | Git | 2.40+ | For cloning submodules |
 
 Check versions: `java -version`, `mvn -v`, `git --version`
+
+
+## Email
+
+coop-anything sends email via SMTP or Amazon SES.
+
+### Configure SMTP
+```yaml
+repo:
+  mail:
+    provider: smtp
+    host: smtp.gmail.com
+    port: 587
+    username: noreply@example.com
+    password: ${SMTP_PASSWORD}
+    tls: true
+    from: "coop-anything <noreply@example.com>"
+```
+
+### Send email
+```java
+@Autowired private MailService mail;
+
+mail.send(Email.builder()
+    .to("user@example.com")
+    .subject("Welcome to coop-anything!")
+    .template("welcome")
+    .model(Map.of("name", "John", "link", verifyUrl))
+    .build());
+```
+
+### Templates
+Thymeleaf templates in `src/main/resources/templates/email/`.
+Built-in templates: `welcome`, `reset-password`, `invite`, `weekly-digest`.
